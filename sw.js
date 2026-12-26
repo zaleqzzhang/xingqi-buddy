@@ -8,7 +8,7 @@
  */
 'use strict';
 
-var CACHE_VERSION = 'xingqi-v3.2';
+var CACHE_VERSION = 'xingqi-v3.3';
 var CACHE_NAME = CACHE_VERSION;
 var AUDIO_CACHE = 'xingqi-audio-v3';
 var MANIFEST_CACHE = 'xingqi-manifest-v3';
