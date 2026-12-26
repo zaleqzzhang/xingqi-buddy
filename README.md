@@ -2,6 +2,12 @@
 
 # 🌟 星奇伙伴 · Xingqi Buddy
 
+> 🌐 **在线体验（GitHub Pages 已开启，开箱即用）**：**[https://zaleqzzhang.github.io/xingqi-buddy/](https://zaleqzzhang.github.io/xingqi-buddy/)**
+> 📦 **GitHub 仓库**：`xingqi-buddy`（本仓库 `README.md` 顶部徽章与链接均可直达）
+> 🎧 **已内置大模型预录高清配音**：**2092 段**（MiniMax Speech 2.8 HD 真人感合成，音色随模式自动切换），无需配置 API Key 点开即听。
+
+
+
 **儿童 AI 语音陪聊与学习乐园** —— 一个会听、会说、会讲知识的 AI 小伙伴
 
 [![GitHub Pages](https://github.com/zaleqzzhang/xingqi-buddy/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/zaleqzzhang/xingqi-buddy/actions/workflows/deploy-pages.yml)
