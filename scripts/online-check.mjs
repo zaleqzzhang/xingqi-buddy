@@ -14,8 +14,10 @@ async function loadPlaywright() {
 const chromium = await loadPlaywright();
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
+const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || process.env.CHROME_PATH || undefined;
 const browser = await chromium.launch({
   headless: true,
+  ...(executablePath ? { executablePath } : {}),
   args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required']
 });
 

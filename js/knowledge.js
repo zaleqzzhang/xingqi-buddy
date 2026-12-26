@@ -106,7 +106,7 @@
           { icon: '😔', label: '心情', prompt: '我今天有点难过' },
           { icon: '⚽', label: '聊足球', prompt: '你喜欢踢足球吗？' }
         ],
-        voice: { label: '小同桌桃桃', desc: '活泼可爱的小女孩音', mp3Voice: 'lovely_girl', mp3Speed: 1.05, rate: 1.05, pitch: 1.06, lang: 'zh-CN', recLang: 'zh-CN' }
+        voice: { label: '小同桌\u661f\u5b9d', desc: '活泼可爱的小女孩音', mp3Voice: 'lovely_girl', mp3Speed: 1.05, rate: 1.05, pitch: 1.06, lang: 'zh-CN', recLang: 'zh-CN' }
       }
     },
 

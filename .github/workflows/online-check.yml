@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   verify-and-shoot:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - name: Checkout
@@ -33,16 +33,15 @@ jobs:
 
       - name: Install Playwright and Chromium
         run: |
-          npm install --no-save --no-package-lock playwright@1.59.1
-          npx playwright install --with-deps chromium
+          npm install --no-save --no-package-lock playwright@latest
 
       - name: Run online smoke test & capture screenshots
         env:
           ONLINE_URL: ${{ vars.ONLINE_URL || '' }}
         run: |
           if [ -z "$ONLINE_URL" ]; then
-            PAGES_JSON=$(curl -sSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/pages" || true)
-            ONLINE_URL=$(python3 -c "import sys,json; d=json.loads('''$PAGES_JSON''') if '''$PAGES_JSON'''.strip() else {}; print(d.get('html_url') or '')" 2>/dev/null || true)
+            curl -sSL -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/pages" -o /tmp/pages.json || true
+            ONLINE_URL=$(python3 -c "import json; d=json.load(open('/tmp/pages.json')); print(d.get('html_url') or '')" 2>/dev/null || true)
           fi
           if [ -z "$ONLINE_URL" ]; then
             OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
@@ -56,6 +55,7 @@ jobs:
             if [ "$CODE" = "200" ]; then break; fi
             sleep 10
           done
+          export PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH="$(which google-chrome || which chromium-browser || true)"
           ONLINE_URL="$ONLINE_URL" node scripts/online-check.mjs
 
       - name: Commit screenshots back to repository

@@ -3,7 +3,9 @@
 # 🌟 星奇伙伴 · Xingqi Buddy
 
 > 🌐 **在线体验（GitHub Pages 已开启，开箱即用）**：**[https://zaleqzzhang.github.io/xingqi-buddy/](https://zaleqzzhang.github.io/xingqi-buddy/)**
-> 📦 **GitHub 仓库**：`xingqi-buddy`（本仓库 `README.md` 顶部徽章与链接均可直达）
+>
+> 📦 **GitHub 仓库**：代码、音频与 CI/CD 工作流已全部推送至本仓库 `main` 分支
+>
 > 🎧 **已内置大模型预录高清配音**：**2092 段**（MiniMax Speech 2.8 HD 真人感合成，音色随模式自动切换），无需配置 API Key 点开即听。
 
 
@@ -17,7 +19,7 @@
 
 **在线体验** → [https://zaleqzzhang.github.io/xingqi-buddy/](https://zaleqzzhang.github.io/xingqi-buddy/)
 
-> ⚠️ 实际发布地址以仓库 **Settings → Pages** 显示的地址为准，部署后请以此为准更新链接。
+> ✅ 已通过 GitHub Actions 部署上线（`build_type: workflow`），点击上方链接即可在线使用。
 
 </div>
 
@@ -69,7 +71,7 @@
 | 百科探索 | 探索队长 | `clever_boy` |
 | 英语外教 | Miss Star 外教 | `English_Graceful_Lady` |
 | 作业辅导 | 知夏老师 | `presenter_female` |
-| 伙伴闲聊 | 小同桌桃桃 | `lovely_girl` |
+| 伙伴闲聊 | 小同桌星宝 | `lovely_girl` |
 
 播放采用**智能回退**：家长配置的实时 TTS → 预录 HD MP3 → 系统 Web Speech 自然音，确保任何环境下都能开口说话。
 

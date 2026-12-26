@@ -8,7 +8,7 @@
  */
 'use strict';
 
-var CACHE_VERSION = 'xingqi-v2';
+var CACHE_VERSION = 'xingqi-v3';
 var CACHE_NAME = CACHE_VERSION;
 var AUDIO_CACHE = 'xingqi-audio-v2';
 var AUDIO_MANIFEST = 'assets/audio/manifest.json';
