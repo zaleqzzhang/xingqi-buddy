@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171436">
+  <title>星奇小组件</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <style>
+    /* 小组件页专属覆盖：紧凑、可整窗拖动到很小仍美观 */
+    body.widget-page {
+      background:
+        radial-gradient(120% 80% at 15% -10%, #211a48 0%, transparent 55%),
+        radial-gradient(110% 70% at 100% 10%, #191d42 0%, transparent 50%),
+        linear-gradient(160deg, #15112f 0%, #211a48 60%, #191d42 100%);
+      background-attachment: fixed;
+    }
+    .widget-page .space-backdrop { display: none; }
+    .widget-page .widget-shell {
+      background: rgba(20, 17, 44, 0.35);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 22px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 24px 60px -26px rgba(0, 0, 0, 0.8);
+      margin: 10px;
+    }
+    .widget-page #widget-mascot img { object-position: center 30%; }
+  </style>
+  <script>
+    (function () {
+      var mode = 'explore';
+      try {
+        var raw = localStorage.getItem('xingqi_settings');
+        if (raw) {
+          var s = JSON.parse(raw);
+          if (s && s.mode && ['explore', 'english', 'tutor', 'buddy'].indexOf(s.mode) !== -1) mode = s.mode;
+        }
+      } catch (e) {}
+      document.documentElement.setAttribute('data-init-mode', mode);
+    })();
+  </script>
+</head>
+<body class="widget-page" data-mode="explore">
+  <script>
+    document.body.setAttribute('data-mode', document.documentElement.getAttribute('data-init-mode') || 'explore');
+  </script>
+
+  <div class="widget-shell">
+    <header class="widget-head">
+      <span class="w-avatar"><img src="./assets/images/mascot-main.webp" alt="星奇"></span>
+      <span class="w-title">
+        <strong>星奇小组件</strong>
+        <span id="widget-clock">--:--</span>
+      </span>
+      <a class="w-open" href="./index.html" target="_blank" rel="noopener">打开完整版 ↗</a>
+    </header>
+
+    <div class="widget-modes" aria-label="切换模式">
+      <button data-widget-mode="explore" class="active" title="百科探索">🔭</button>
+      <button data-widget-mode="english" title="英语外教">🌍</button>
+      <button data-widget-mode="tutor" title="作业辅导">✏️</button>
+      <button data-widget-mode="buddy" title="伙伴闲聊">🧸</button>
+    </div>
+
+    <div id="widget-mascot" class="widget-mascot">
+      <img src="./assets/images/mascot-main.webp" alt="星奇正在听你说话">
+    </div>
+
+    <div id="widget-log" class="widget-log" aria-live="polite"></div>
+
+    <div id="widget-chips" class="widget-chips"></div>
+
+    <div class="widget-inputbar">
+      <button id="widget-mic-btn" title="点击说话" aria-label="点击说话">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11.5a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg>
+      </button>
+      <input id="widget-input" type="text" autocomplete="off" placeholder="跟星奇说句话…" aria-label="输入文字">
+      <button id="widget-send" type="button">发送</button>
+    </div>
+
+    <p class="widget-hint">在浏览器窗口标题栏点「置顶」，就能边写作业边聊天～</p>
+  </div>
+
+  <!-- 脚本加载顺序（严格：knowledge -> engine -> voice -> widget） -->
+  <script src="./js/knowledge.js"></script>
+  <script src="./js/engine.js"></script>
+  <script src="./js/voice.js"></script>
+  <script src="./js/widget.js"></script>
+</body>
+</html>
