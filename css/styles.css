@@ -1873,3 +1873,7 @@ body.voice-speaking .voice-avatar-stage #voice-avatar-img { animation: avatarSpe
   .starter-spark { width: calc(100% - 42px); }
   .starter-grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* 首屏启航卡标题在白底气泡内使用深色文字 */
+.bubble .starter-spark-head { color: #6b6390 !important; }
+.bubble .starter-spark-head span:last-child { color: #8a80ad !important; }

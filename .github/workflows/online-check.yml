@@ -31,8 +31,10 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install Playwright and Chromium
+      - name: Install CJK fonts and Playwright
         run: |
+          sudo apt-get update -y && sudo apt-get install -y fonts-noto-cjk fonts-noto-cjk-extra || sudo apt-get install -y fonts-wqy-microhei
+          fc-cache -fv
           npm install --no-save --no-package-lock playwright@latest
 
       - name: Run online smoke test & capture screenshots
