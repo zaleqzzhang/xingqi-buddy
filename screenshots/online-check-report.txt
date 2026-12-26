@@ -1,0 +1,7 @@
+✅ 四个模式按钮存在
+✅ 首页模式大图加载成功（无 404）
+✅ 百科问答「太阳系有几颗行星？」回复正确卡片
+✅ 侧边栏四模式按钮切换正常
+✅ 线上大模型 HD 预录配音命中且 MP3 可播放 ({"hit":true,"status":200,"sampleText":"Hi there! I'm Miss Star! Let's","file":"assets/audio/english-0c6ee634.mp3"})
+✅ 移动端 390px 视口无横向溢出
+✅ 页面运行无 JS 异常（0 个）
