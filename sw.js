@@ -8,9 +8,10 @@
  */
 'use strict';
 
-var CACHE_VERSION = 'xingqi-v3';
+var CACHE_VERSION = 'xingqi-v3.1';
 var CACHE_NAME = CACHE_VERSION;
-var AUDIO_CACHE = 'xingqi-audio-v2';
+var AUDIO_CACHE = 'xingqi-audio-v3';
+var MANIFEST_CACHE = 'xingqi-manifest-v3';
 var AUDIO_MANIFEST = 'assets/audio/manifest.json';
 
 var SCOPE = self.registration.scope; // 例如 https://zaleqzzhang.github.io/xingqi-buddy/
@@ -173,7 +174,7 @@ self.addEventListener('fetch', function (event) {
   }
 
   if (rel === AUDIO_MANIFEST) {
-    event.respondWith(staleWhileRevalidate(req, AUDIO_CACHE));
+    event.respondWith(networkFirst(req, MANIFEST_CACHE));
     return;
   }
   if (rel.indexOf('assets/audio/') === 0 && rel.slice(-4) === '.mp3') {

@@ -94,7 +94,7 @@
         iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.5-4.6-7.5-10A4.5 4.5 0 0 1 12 7.8 4.5 4.5 0 0 1 19.5 11c0 5.4-7.5 10-7.5 10z"/></svg>',
         color: '#fd79a8',
         gradient: 'linear-gradient(135deg,#fd79a8,#fab1a0)',
-        badge: '小同桌',
+        badge: '小同桌\u661f\u5b9d',
         greeting: '嗨，我是小同桌\u661f\u5b9d！\n写作业累了吧？我们聊聊天、讲个笑话放松一下～',
         quickPrompts: [
           { icon: '😂', label: '讲个笑话', prompt: '讲个笑话' },

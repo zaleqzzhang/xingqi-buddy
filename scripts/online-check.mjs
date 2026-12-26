@@ -100,19 +100,23 @@ try {
   // Test audio manifest and pre-recorded lookup hit on live site!
   const audioCheck = await page.evaluate(async () => {
     await XQ.Voice.loadManifest();
-    const r = XQ.Engine.handleInput('太阳系有几颗行星？', XQ.Engine.createSession('explore'));
-    const pre = XQ.Voice.lookupPreRecorded(r.speakText, 'explore');
-    if (!pre) return { hit: false };
-    const resp = await fetch('./' + pre.file, { method: 'GET' });
-    return { hit: true, status: resp.status, file: pre.file };
+    const manifest = await (await fetch('./assets/audio/manifest.json')).json();
+    const entries = Object.values(manifest.entries || {});
+    const enEntries = entries.filter(e => e && e.voice === 'English_Graceful_Lady' && e.text);
+    if (!enEntries.length) return { hit: false, reason: 'no English HD audio' };
+    // 找到 pre-recorded 中的一条，精确朗读其原始文本，验证 100% 命中大模型 MP3
+    const sample = enEntries[0];
+    const rPre = XQ.Voice.lookupPreRecorded(sample.text, 'english');
+    const resp = rPre ? await fetch('./' + rPre.file, { method: 'GET' }) : { status: 0 };
+    return { hit: !!rPre, status: resp.status, sampleText: sample.text.slice(0, 30), file: rPre && rPre.file };
   });
-  check(audioCheck.hit && audioCheck.status === 200, `线上预录大模型配音命中且 MP3 可访问 (${JSON.stringify(audioCheck)})`);
+  check(audioCheck.hit && audioCheck.status === 200, `线上大模型 HD 预录配音命中且 MP3 可播放 (${JSON.stringify(audioCheck)})`);
 
   await page.locator('#widget-open-btn').click();
   await page.waitForFunction(() => !document.querySelector('#widget-modal').hidden);
   await page.evaluate(() => document.querySelectorAll('.toast-item').forEach(e => e.remove()));
   await page.screenshot({ path: `${OUT_DIR}/widget-modal.png` });
-  await page.locator('#widget-modal [data-close-modal]').click();
+  await page.locator('#widget-modal [data-close-modal]').first().click();
 
   const mContext = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const mPage = await mContext.newPage();

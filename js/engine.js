@@ -939,8 +939,9 @@
     if (n < 1 || n > 20) return respond('要在 1 到 20 之间哦，再猜一个吧！', '要在一到二十之间哦，再猜一个吧。', 'thinking', null, ['15', '我不玩了'], null, { intent: 'chat', matchedId: 'guess' });
     session.guess.tries += 1;
     if (n === session.guess.target) {
+      var triesUsed = session.guess.tries;
       session.guess = null;
-      return respond('猜中啦！就是 ' + n + '！你只用了 ' + session.guess.tries + ' 次，太厉害啦！🎉', '猜中啦！就是 ' + n + '！你太厉害啦！', 'proud', null, ['再玩一局', '我还想问别的'], null, { intent: 'chat', matchedId: 'guess' });
+      return respond('猜中啦！就是 ' + n + '！你只用了 ' + triesUsed + ' 次，太厉害啦！🎉', '猜中啦！就是 ' + n + '！你太厉害啦！', 'proud', null, ['再玩一局', '我还想问别的'], null, { intent: 'chat', matchedId: 'guess' });
     }
     if (n < session.guess.target) return respond('小了哦，往大一点的数猜猜看！', '小了哦，往大一点的数猜猜看！', 'thinking', null, [String(Math.min(n + 5, 20)), '我不玩了'], null, { intent: 'chat', matchedId: 'guess' });
     return respond('大了哦，往小一点的数猜猜看！', '大了哦，往小一点的数猜猜看！', 'thinking', null, [String(Math.max(n - 5, 1)), '我不玩了'], null, { intent: 'chat', matchedId: 'guess' });

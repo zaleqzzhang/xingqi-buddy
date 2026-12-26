@@ -344,6 +344,37 @@ try {
   });
   check(mixedOk, '40 个混合输入均返回合法结构（对象/非空 text/无 **/非空 speakText/无 emoji/suggestions 数组）');
 
+
+  // ---------- 4.5 猜数字完整闭环 + 200 轮多状态模糊回归测试 ----------
+  section('猜数字闭环与状态机模糊回归');
+  {
+    // 直接注入目标数验证猜中分支绝不抛异常
+    const s = fresh('buddy');
+    Engine.handleInput('我们来玩猜数字吧', s);
+    check(!!(s.guess && s.guess.active), '开始猜数字后 session.guess 激活');
+    const target = s.guess.target;
+    const rWin = Engine.handleInput(String(target), s);
+    check(rWin && rWin.text && rWin.text.includes(String(target)), '猜中目标数字后回复包含该数字且不抛异常');
+    check(!s.guess || !s.guess.active, '猜中后游戏状态已复位');
+  }
+  {
+    let fuzzOk = true;
+    const inputs = ['讲个笑话', '再讲一个', '来个脑筋急转弯', '提示一下', '公布答案', '不知道', '猜数字', '15', '5', '20',
+      '我不玩了', '练习跟读', 'hello nice to meet you', '退出跟读', '我想练习餐厅点餐', 'I like rice, please.', '我不会', '提示',
+      '换一个场景', '继续', '鸡兔同笼，共有8个头，22只脚', '给我完整答案', '床前明月光', '画蛇添足', '切换到英语模式', '切换到作业辅导', '切换到伙伴闲聊'];
+    for (let run = 0; run < 40; run++) {
+      let sess = Engine.createSession(['explore', 'english', 'tutor', 'buddy'][run % 4]);
+      for (let t = 0; t < 6; t++) {
+        try {
+          const r = Engine.handleInput(inputs[(run * 7 + t * 3) % inputs.length], sess);
+          if (!r || typeof r.text !== 'string' || !r.text.trim() || !r.speakText) fuzzOk = false;
+          if (r && r.action && r.action.type === 'switchMode') sess = Engine.createSession(r.action.mode);
+        } catch (e) { fuzzOk = false; }
+      }
+    }
+    check(fuzzOk, '240 次随机状态机交互全部不抛异常且返回合法文本');
+  }
+
   // ---------- 收尾 ----------
   if (failures > 0) {
     console.error('\n❌ unit tests failed: ' + failures + ' 项断言未通过');
